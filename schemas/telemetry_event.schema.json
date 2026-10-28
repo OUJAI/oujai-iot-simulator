@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OUJAITelemetryEvent",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "event_id",
+    "timestamp_utc",
+    "department",
+    "bed_id",
+    "pressure_kpa",
+    "occupied_signal",
+    "sensor_health",
+    "battery_pct",
+    "is_synthetic"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "event_id": { "type": "string", "pattern": "^evt-syn-" },
+    "timestamp_utc": { "type": "string" },
+    "department": { "type": "string", "enum": ["ER", "ICU", "GW"] },
+    "bed_id": { "type": "string" },
+    "pressure_kpa": { "type": "number", "minimum": 0.0, "maximum": 50.0 },
+    "occupied_signal": { "type": "boolean" },
+    "sensor_health": { "type": "string", "enum": ["OK", "SENSOR_FAULT"] },
+    "battery_pct": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "is_synthetic": { "type": "boolean", "const": true }
+  }
+}
