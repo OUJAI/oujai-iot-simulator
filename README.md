@@ -5,11 +5,12 @@
 
 ## 2. Purpose and Responsibilities
 - Deterministically simulate physical bed load-cell pressure signals (`pressure_kpa`, `occupied_signal`, `sensor_health`, `battery_pct`) for all 30 beds.
-- Provide injectable scenario modes (normal operations, sensor fault injection, or premature pressure during `CLEANING` to test backend alert rules).
+- **Planned, not yet implemented:** injectable scenarios such as sensor faults and premature pressure during `CLEANING`. These require implementation and integration with backend operational-state context.
 - Validate outgoing payloads against the canonical schema (`schemas/telemetry_event.schema.json`) before publishing.
 
 ## 3. Scope and Explicit Exclusions
-- **In Scope:** Python telemetry generator, `paho-mqtt` publisher, JSON schema validator, scenario generator, and `pytest` unit tests.
+- **In Scope:** Python telemetry generator, `paho-mqtt` publisher, JSON schema validator, and `pytest` unit tests.
+- **Planned:** Scenario injection modes. They are not part of the current implementation.
 - **Explicit Exclusions:** Direct database writes to PostgreSQL (only `oujai-backend` writes to PostgreSQL), and direct overwrites of staff operational states (`RESERVED`, `CLEANING`, `MAINTENANCE`).
 
 ## 4. Primary Owner and Supporting Contributors
@@ -20,7 +21,8 @@
 ## 5. Technology Stack and Prerequisites
 - Python 3.11+
 - `paho-mqtt` 2.0+
-- `pydantic` v2 (for fast local schema validation)
+- `jsonschema` (Draft 2020-12 telemetry contract validation)
+- `python-dotenv` (environment variable loading)
 - `pytest`
 
 ## 6. Installation and Setup Instructions
